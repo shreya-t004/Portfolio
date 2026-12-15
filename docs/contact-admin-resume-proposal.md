@@ -1,6 +1,6 @@
 # Proposal: contact requests, admin dashboard and resume access
 
-Status: **proposal, nothing built yet.** This document compares the ways to build the second batch of features so we can pick one before writing code.
+Status: **decided, in progress.** This document compares the ways to build the second batch of features. The choices made are in [Decisions](#decisions) below, and the setup steps are in [`setup.md`](setup.md).
 
 ## What you asked for
 
@@ -85,7 +85,21 @@ Visitors sign in with Google, and the site checks their Drive access. It needs G
 
 All of this fits on free tiers at portfolio traffic.
 
-## Decisions needed from you
+## Decisions
+
+Made on 15 December 2026:
+
+| Question | Decision |
+|---|---|
+| Hosting | GitHub Pages (`shreya-t004.github.io/Portfolio`) |
+| Backend | Supabase (free tier) |
+| Resume file | Private Supabase Storage bucket |
+| Emails | No custom domain, so **Gmail with an app password**, sent from an Edge Function (in place of Resend). It's free, allows about 500 emails a day and keeps the password server-side. Switching to Resend later only means changing that one function. |
+| Contact form fields | Name, email and message required. Phone, company and role optional. |
+
+**Change from the original plan:** visitors don't write to the database directly. A `submit-request` Edge Function checks the Turnstile CAPTCHA and the honeypot first, then saves the request. If the public key could insert rows directly, a bot could skip the CAPTCHA by calling the database API. The tables and access rules are in `supabase/migrations/`.
+
+## Questions asked
 1. **Hosting:** is the site on GitHub Pages, or somewhere else (Netlify, Vercel)?
 2. **Supabase:** is it fine, or do you prefer Firebase?
 3. **Resume storage:** move the resume into private Supabase storage (recommended), or keep it on Google Drive?
