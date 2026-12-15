@@ -6,17 +6,24 @@
 
     <meta
       name="description"
-      content="Portfolio of Shreya Tripathi, a Software Engineer specializing in full-stack development, backend systems, application security, databases, AI applications, and RAG engineering."
+      content="Portfolio of Shreya Tripathi, an AI/ML Engineer at PropertyLoop specializing in agentic AI, RAG engineering, full-stack development, backend systems, application security, and databases."
     />
 
     <meta
       name="keywords"
-      content="Shreya Tripathi, Software Engineer, Full Stack Developer, Backend Developer, React, FastAPI, Python, Java, PostgreSQL, Kafka, RAG, LangChain, LangGraph"
+      content="Shreya Tripathi, AI/ML Engineer, Agentic AI, AI Agents, LiveKit, Voice AI, PropertyLoop, NVIDIA Certified Generative AI LLMs, Software Engineer, Full Stack Developer, Backend Developer, React, FastAPI, Python, Java, PostgreSQL, Kafka, RAG, LangChain, LangGraph"
     />
 
     <meta name="author" content="Shreya Tripathi" />
 
-    <title>Shreya Tripathi | Software Engineer</title>
+    <title>Shreya Tripathi | AI/ML Engineer</title>
+    <meta name="theme-color" content="#07070b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
     <link
       rel="stylesheet"
@@ -25,314 +32,496 @@
   </head>
 
   <body>
-    <header class="navbar">
-      <div class="nav-left">
-        <a href="index.html" class="logo">SHREYA TRIPATHI</a>
-      </div>
-      <div class="nav-right">
-        <nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="index.html" class="logo" aria-label="Shreya Tripathi, home">SHREYA TRIPATHI</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
           <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About Me</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="experience.html">Experience</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
-            <li><a href="achievements.html">Achievements</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+          <li><a href="achievements.html">Achievements</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <!-- HERO / INTRO -->
-    <section id="home" class="intro-section">
-      <div class="intro-container">
-        <img
-          src="assets/images/profile.jpg"
-          alt="Shreya's Photo"
-          class="profile-pic-horizontal"
-        />
+    <main id="main">
 
-        <div class="intro-text-horizontal">
-          <h1 class="intro-title">Software Engineer</h1>
-          <p class="intro-subtitle">
-            Full-Stack Engineering • Backend Systems • AI & RAG Applications
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-photo reveal">
+          <img
+            src="assets/images/profile.jpg"
+            alt="Portrait of Shreya Tripathi"
+            class="profile-pic"
+            width="800"
+            height="800"
+          />
+        </div>
+
+        <div class="hero-text">
+          <p class="status-pill reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            Currently at PropertyLoop
           </p>
-                    <p>
-            I am a Software Engineer and Computer Science graduate from VIT
-            Chennai with experience in full-stack development, backend
-            architecture, relational database design, application security, and
-            AI-powered systems. I build responsive interfaces using React and
-            develop scalable, API-driven services using Python, FastAPI, Flask,
+          <p class="eyebrow reveal">Hi, I'm Shreya Tripathi</p>
+          <h1 id="hero-title" class="hero-title reveal">AI/ML Engineer</h1>
+          <p class="hero-subtitle reveal">
+            Agentic AI &amp; RAG Applications • Full-Stack Engineering • Backend
+            Systems
+          </p>
+          <p class="reveal">
+            I am an AI/ML Engineer at PropertyLoop and a Computer Science
+            graduate from VIT Chennai with experience in AI-powered systems,
+            full-stack development, backend architecture, relational database
+            design, and application security. I work across both frontend and
+            backend, building responsive interfaces using React and developing
+            scalable, API-driven services using Python, FastAPI, Flask,
             JavaScript, and Node.js.
           </p>
 
-          <p>
-            My work focuses on developing secure and production-ready
-            applications through RESTful APIs, asynchronous processing,
-            relational data modeling, JWT authentication, role-based access
-            control, and event-driven workflows. I also work with LLM
-            applications, retrieval-augmented generation, hybrid search,
+          <p class="reveal">
+            My work focuses on building production-ready, AI-powered
+            applications and multi-agent conversational architectures,
+            including real-time voice agents built with LiveKit. I work with
+            LLM applications, retrieval-augmented generation, hybrid search,
             embeddings, reranking, and vector databases using LangChain,
-            LangGraph, and ChromaDB.
+            LangGraph, and ChromaDB, and back them with secure services built
+            on RESTful APIs, asynchronous processing, relational data
+            modeling, JWT authentication, role-based access control, and
+            event-driven workflows.
           </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="projects.html">
+              View my work <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-ghost" href="#skills-title">Explore skills</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS OVERVIEW -->
-    <section class="skills-overview" id="about">
-      <h2>Skills Overview</h2>
-       <p class="skills-intro">
-        Technologies and engineering practices I use to build secure,
-        scalable, data-driven, and AI-enabled software applications.
-      </p>
+    <section class="section skills" aria-labelledby="skills-title">
+      <header class="section-header reveal">
+        <p class="eyebrow">What I work with</p>
+        <h2 id="skills-title">Skills Overview</h2>
+        <p class="section-lede">
+          Technologies and engineering practices I use to build secure,
+          scalable, data-driven, and AI-enabled software applications. Select a
+          card to see everything in that area.
+        </p>
+      </header>
 
-      <div class="skills-container">
-        <!-- FRONTEND -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-laptop-code"></i></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal" data-open="skill-ai">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-brain"></i></div>
+          <h3>AI, ML, RAG & Agentic AI</h3>
+          <p>Building AI-enabled applications and AI agents that combine language models, retrieval, evaluation, and product workflows.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>Agentic AI</li>
+            <li>RAG</li>
+            <li>LangGraph</li>
+            <li>LiveKit</li>
+          </ul>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-ai"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <dialog
+            id="skill-ai"
+            class="skill-dialog"
+            aria-labelledby="skill-ai-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-brain"></i></div>
+              <h3 id="skill-ai-title">AI, ML, RAG & Agentic AI</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Building AI-enabled applications and AI agents that combine language models, retrieval, evaluation, and product workflows.</p>
+            <ul class="skill-list">
+              <li><strong>LLM Applications:</strong> RAG, Prompt Engineering, Response Orchestration, Self-Verification</li>
+              <li><strong>Retrieval:</strong> Semantic Search, BM25, Hybrid Retrieval, Embeddings, Reranking</li>
+              <li><strong>Agentic AI:</strong> Autonomous Agents, Multi-Agent Orchestration, Tool Calling, Agent Memory, Guardrails</li>
+              <li><strong>Voice & Real-Time AI:</strong> LiveKit Agents, Conversational Voice Agents, Speech-to-Text, Text-to-Speech</li>
+              <li><strong>Frameworks:</strong> LangChain, LangGraph, LiveKit, Hugging Face, scikit-learn</li>
+              <li><strong>Machine Learning:</strong> NLP, Deep Learning, Model Evaluation, Feature Engineering, Explainable AI</li>
+              <li><strong>Vector Database:</strong> ChromaDB</li>
+              <li><strong>Experiment Tracking:</strong> MLflow</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-frontend">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-laptop-code"></i></div>
           <h3>Frontend Development</h3>
-          <p>
-            Building responsive and maintainable interfaces for modern
-            web applications.
-          </p>
-          <ul>
-            <li><strong>Languages:</strong> JavaScript, HTML5, CSS3</li>
-            <li><strong>Framework:</strong> React.js</li>
-            <li><strong>Styling:</strong> Tailwind CSS, Responsive Design</li>
-            <li>
-              <strong>Tooling:</strong> Vite, Reusable Components, API
-              Integration
-            </li>
+          <p>Building responsive and maintainable interfaces for modern web applications.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>React.js</li>
+            <li>JavaScript</li>
+            <li>Tailwind CSS</li>
+            <li>Vite</li>
           </ul>
-        </div>
-        <!-- BACKEND / APIs -->
-         <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-server"></i></div>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-frontend"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <dialog
+            id="skill-frontend"
+            class="skill-dialog"
+            aria-labelledby="skill-frontend-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-laptop-code"></i></div>
+              <h3 id="skill-frontend-title">Frontend Development</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Building responsive and maintainable interfaces for modern web applications.</p>
+            <ul class="skill-list">
+              <li><strong>Languages:</strong> JavaScript, HTML5, CSS3</li>
+              <li><strong>Framework:</strong> React.js</li>
+              <li><strong>Styling:</strong> Tailwind CSS, Responsive Design</li>
+              <li><strong>Tooling:</strong> Vite, Reusable Components, API Integration</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-backend">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-server"></i></div>
           <h3>Backend & API Development</h3>
-          <p>
-            Developing secure and scalable backend services with clean,
-            maintainable architecture.
-          </p>
-          <ul>
-            <li><strong>Languages:</strong> Python, Java, JavaScript, SQL</li>
-            <li><strong>Frameworks:</strong> FastAPI, Flask, Node.js</li>
-            <li>
-              <strong>API Development:</strong> RESTful APIs, Async Workflows,
-              Validation, Error Handling
-            </li>
-            <li>
-              <strong>Security:</strong> JWT Authentication, Token Rotation,
-              RBAC, Access Management
-            </li>
-            <li>
-              <strong>Architecture:</strong> Microservices, Event-Driven
-              Workflows, Caching
-            </li>
+          <p>Developing secure and scalable backend services with clean, maintainable architecture.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>Java</li>
+            <li>REST APIs</li>
           </ul>
-        </div>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-backend"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
 
-        <!-- TOOLS / DEVOPS -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-screwdriver-wrench"></i></div>
-          <h3>Engineering Tools & Practices</h3>
-          <p>
-            Tools and practices used throughout the software development
-            lifecycle.
-          </p>
-          <ul>
-            <li><strong>Version Control:</strong> Git, GitHub</li>
-            <li><strong>Containerization:</strong> Docker, Podman</li>
-            <li><strong>Messaging:</strong> Apache Kafka</li>
-            <li>
-              <strong>Delivery:</strong> CI/CD, Code Reviews, Production
-              Deployments
-            </li>
-            <li>
-              <strong>Development:</strong> Postman, VS Code, IntelliJ, Jupyter
-            </li>
-            <li><strong>Methodologies:</strong> Agile Development</li>
-          </ul>
-        </div>
-
-        <!-- CLOUD / DISTRIBUTED SYSTEMS -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-cloud"></i></div>
-          <h3>Cloud & Distributed Systems</h3>
-          <p>
-            Building and supporting distributed workflows using cloud and
-            event-driven technologies.
-          </p>
-          <ul>
-            <li><strong>Cloud:</strong> AWS Lambda, Amazon S3</li>
-            <li><strong>Messaging:</strong> Apache Kafka</li>
-            <li>
-              <strong>Architecture:</strong> Event-Driven Processing,
-              Distributed Workflows
-            </li>
-            <li><strong>Containers:</strong> Docker, Podman</li>
-            <li>
-              <strong>Delivery:</strong> CI/CD and Config-Driven Deployments
-            </li>
-          </ul>
-        </div>
-
-        <!-- AI / ML -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-brain"></i></div>
-          <h3>AI, ML & RAG Engineering</h3>
-          <p>
-            Building AI-enabled applications that combine language models,
-            retrieval, evaluation, and product workflows.
-          </p>
-          <ul>
-            <li>
-              <strong>LLM Applications:</strong> RAG, Prompt Engineering,
-              Response Orchestration, Self-Verification
-            </li>
-            <li>
-              <strong>Retrieval:</strong> Semantic Search, BM25, Hybrid
-              Retrieval, Embeddings, Reranking
-            </li>
-            <li>
-              <strong>Frameworks:</strong> LangChain, LangGraph, Hugging Face,
-              scikit-learn
-            </li>
-            <li>
-              <strong>Machine Learning:</strong> NLP, Deep Learning, Model
-              Evaluation, Feature Engineering, Explainable AI
-            </li>
-            <li><strong>Vector Database:</strong> ChromaDB</li>
-            <li><strong>Experiment Tracking:</strong> MLflow</li>
-          </ul>
-        </div>
-
-        <!-- DATABASES -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-database"></i></div>
+          <dialog
+            id="skill-backend"
+            class="skill-dialog"
+            aria-labelledby="skill-backend-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-server"></i></div>
+              <h3 id="skill-backend-title">Backend & API Development</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Developing secure and scalable backend services with clean, maintainable architecture.</p>
+            <ul class="skill-list">
+              <li><strong>Languages:</strong> Python, Java, JavaScript, SQL</li>
+              <li><strong>Frameworks:</strong> FastAPI, Flask, Node.js</li>
+              <li><strong>API Development:</strong> RESTful APIs, Async Workflows, Validation, Error Handling</li>
+              <li><strong>Security:</strong> JWT Authentication, Token Rotation, RBAC, Access Management</li>
+              <li><strong>Architecture:</strong> Microservices, Event-Driven Workflows, Caching</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-databases">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-database"></i></div>
           <h3>Databases & Data Engineering</h3>
-          <p>
-            Designing reliable data models and optimizing database access for
-            scalable applications.
-          </p>
-          <ul>
-            <li><strong>Relational Databases:</strong> PostgreSQL, MySQL</li>
-            <li>
-              <strong>Data Modeling:</strong> ER Design, Relational Schemas,
-              3NF and BCNF Normalization
-            </li>
-            <li>
-              <strong>Performance:</strong> Indexing, Query Optimization,
-              Connection Pooling
-            </li>
-            <li>
-              <strong>Data Management:</strong> Database Migrations, Data
-              Integrity, Schema Optimization
-            </li>
-            <li>
-              <strong>Vector Data:</strong> ChromaDB Collections, Embeddings,
-              Metadata-Aware Retrieval
-            </li>
+          <p>Designing reliable data models and optimizing database access for scalable applications.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>ChromaDB</li>
+            <li>Data Modeling</li>
           </ul>
-        </div>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-databases"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
 
-        <!-- PROBLEM SOLVING / SYSTEM DESIGN -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-code"></i></div>
+          <dialog
+            id="skill-databases"
+            class="skill-dialog"
+            aria-labelledby="skill-databases-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-database"></i></div>
+              <h3 id="skill-databases-title">Databases & Data Engineering</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Designing reliable data models and optimizing database access for scalable applications.</p>
+            <ul class="skill-list">
+              <li><strong>Relational Databases:</strong> PostgreSQL, MySQL</li>
+              <li><strong>Data Modeling:</strong> ER Design, Relational Schemas, 3NF and BCNF Normalization</li>
+              <li><strong>Performance:</strong> Indexing, Query Optimization, Connection Pooling</li>
+              <li><strong>Data Management:</strong> Database Migrations, Data Integrity, Schema Optimization</li>
+              <li><strong>Vector Data:</strong> ChromaDB Collections, Embeddings, Metadata-Aware Retrieval</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-cloud">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+          <h3>Cloud & Distributed Systems</h3>
+          <p>Building and supporting distributed workflows using cloud and event-driven technologies.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>AWS Lambda</li>
+            <li>Amazon S3</li>
+            <li>Apache Kafka</li>
+            <li>Docker</li>
+          </ul>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-cloud"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <dialog
+            id="skill-cloud"
+            class="skill-dialog"
+            aria-labelledby="skill-cloud-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-cloud"></i></div>
+              <h3 id="skill-cloud-title">Cloud & Distributed Systems</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Building and supporting distributed workflows using cloud and event-driven technologies.</p>
+            <ul class="skill-list">
+              <li><strong>Cloud:</strong> AWS Lambda, Amazon S3</li>
+              <li><strong>Messaging:</strong> Apache Kafka</li>
+              <li><strong>Architecture:</strong> Event-Driven Processing, Distributed Workflows</li>
+              <li><strong>Containers:</strong> Docker, Podman</li>
+              <li><strong>Delivery:</strong> CI/CD and Config-Driven Deployments</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-tools">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></div>
+          <h3>Engineering Tools & Practices</h3>
+          <p>Tools and practices used throughout the software development lifecycle.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>Git</li>
+            <li>Docker</li>
+            <li>CI/CD</li>
+            <li>Agile</li>
+          </ul>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-tools"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <dialog
+            id="skill-tools"
+            class="skill-dialog"
+            aria-labelledby="skill-tools-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></div>
+              <h3 id="skill-tools-title">Engineering Tools & Practices</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Tools and practices used throughout the software development lifecycle.</p>
+            <ul class="skill-list">
+              <li><strong>Version Control:</strong> Git, GitHub</li>
+              <li><strong>Containerization:</strong> Docker, Podman</li>
+              <li><strong>Messaging:</strong> Apache Kafka</li>
+              <li><strong>Delivery:</strong> CI/CD, Code Reviews, Production Deployments</li>
+              <li><strong>Development:</strong> Postman, VS Code, IntelliJ, Jupyter</li>
+              <li><strong>Methodologies:</strong> Agile Development</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-problem-solving">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-code"></i></div>
           <h3>Problem Solving & System Design</h3>
-          <p>
-            Applying strong programming fundamentals to design reliable and
-            maintainable software systems.
-          </p>
-          <ul>
-            <li><strong>Programming:</strong> Java OOP, Python, JavaScript</li>
-            <li>
-              <strong>DSA:</strong> Data Structures, Algorithms, Complexity
-              Analysis, Problem Solving
-            </li>
-            <li>
-              <strong>System Design:</strong> API Design, Microservices,
-              Scalability, Reliability
-            </li>
-            <li>
-              <strong>Engineering:</strong> Debugging, Performance Optimization,
-              Code Reviews
-            </li>
-            <li><strong>Platforms:</strong> LeetCode, HackerRank</li>
+          <p>Applying strong programming fundamentals to design reliable and maintainable software systems.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>DSA</li>
+            <li>System Design</li>
+            <li>Java OOP</li>
+            <li>Debugging</li>
           </ul>
-        </div>
-        
-        <!-- DIGITAL IMAGE PROCESSING -->
-        <div class="skill-card">
-          <div class="icon-circle"><i class="fas fa-eye"></i></div>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-problem-solving"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <dialog
+            id="skill-problem-solving"
+            class="skill-dialog"
+            aria-labelledby="skill-problem-solving-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-code"></i></div>
+              <h3 id="skill-problem-solving-title">Problem Solving & System Design</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Applying strong programming fundamentals to design reliable and maintainable software systems.</p>
+            <ul class="skill-list">
+              <li><strong>Programming:</strong> Java OOP, Python, JavaScript</li>
+              <li><strong>DSA:</strong> Data Structures, Algorithms, Complexity Analysis, Problem Solving</li>
+              <li><strong>System Design:</strong> API Design, Microservices, Scalability, Reliability</li>
+              <li><strong>Engineering:</strong> Debugging, Performance Optimization, Code Reviews</li>
+              <li><strong>Platforms:</strong> LeetCode, HackerRank</li>
+            </ul>
+          </dialog>
+        </article>
+        <article class="skill-card reveal" data-open="skill-vision">
+          <div class="icon-circle" aria-hidden="true"><i class="fas fa-eye"></i></div>
           <h3>Computer Vision</h3>
-          <p>
-            Developing real-time vision workflows for gesture and facial
-            landmark processing.
-          </p>
-          <ul>
-            <li><strong>Libraries:</strong> OpenCV, MediaPipe</li>
-            <li>
-              <strong>Techniques:</strong> Landmark Detection, Frame Processing,
-              Feature Extraction
-            </li>
-            <li>
-              <strong>Optimization:</strong> Low-Latency Webcam Processing,
-              Real-Time Tracking
-            </li>
-            <li>
-              <strong>Integration:</strong> Python Vision Pipelines with Web
-              Interfaces
-            </li>
+          <p>Developing real-time vision workflows for gesture and facial landmark processing.</p>
+          <ul class="chip-list" aria-label="Highlights">
+            <li>OpenCV</li>
+            <li>MediaPipe</li>
+            <li>Real-Time Tracking</li>
           </ul>
-        </div>
+          <button
+            type="button"
+            class="skill-more"
+            data-open="skill-vision"
+            aria-haspopup="dialog"
+          >
+            Explore skills
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
 
-
+          <dialog
+            id="skill-vision"
+            class="skill-dialog"
+            aria-labelledby="skill-vision-title"
+          >
+            <div class="dialog-header">
+              <div class="icon-circle" aria-hidden="true"><i class="fas fa-eye"></i></div>
+              <h3 id="skill-vision-title">Computer Vision</h3>
+              <button type="button" class="dialog-close" data-close aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="dialog-lede">Developing real-time vision workflows for gesture and facial landmark processing.</p>
+            <ul class="skill-list">
+              <li><strong>Libraries:</strong> OpenCV, MediaPipe</li>
+              <li><strong>Techniques:</strong> Landmark Detection, Frame Processing, Feature Extraction</li>
+              <li><strong>Optimization:</strong> Low-Latency Webcam Processing, Real-Time Tracking</li>
+              <li><strong>Integration:</strong> Python Vision Pipelines with Web Interfaces</li>
+            </ul>
+          </dialog>
+        </article>
       </div>
     </section>
 
-    <!-- Footer -->
+    </main>
+
     <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-left">
-          <i class="fas fa-envelope"></i>
-          <a href="mailto:shreyatripathi0403@gmail.com"
-            >shreyatripathi0403@gmail.com</a
-          >
+      <div class="footer-inner">
+        <div class="footer-cta">
+          <h2>Let's build something together</h2>
+          <p>
+            Open to conversations about AI/ML, agentic systems, and full-stack
+            engineering.
+          </p>
+          <a class="btn btn-primary" href="mailto:shreyatripathi0403@gmail.com">
+            <i class="fas fa-envelope" aria-hidden="true"></i> Say hello
+          </a>
         </div>
 
-<div class="footer-right">
-  <a
-    href="https://github.com/shreya-t004"
-    target="_blank"
-    rel="noopener noreferrer"
-    title="GitHub"
-    aria-label="Shreya Tripathi on GitHub"
-  ><i class="fab fa-github"></i
-  ></a>
-
-  <a
-    href="https://linkedin.com/in/shreya-tripathi-6a379a218"
-    target="_blank"
-    rel="noopener noreferrer"
-    title="LinkedIn"
-    aria-label="Shreya Tripathi on LinkedIn"
-  ><i class="fab fa-linkedin"></i
-  ></a>
-
-  <a
-    href="https://leetcode.com/u/shreya_t004/"
-    target="_blank"
-    rel="noopener noreferrer"
-    title="LeetCode"
-    aria-label="Shreya Tripathi on LeetCode"
-  ><i class="fas fa-code"></i
-  ></a>
-</div>      
+        <div class="footer-links">
+          <a class="footer-email" href="mailto:shreyatripathi0403@gmail.com">shreyatripathi0403@gmail.com</a>
+          <div class="footer-social">
+            <a
+              href="https://github.com/shreya-t004"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Shreya Tripathi on GitHub"
+              title="GitHub"
+              ><i class="fab fa-github" aria-hidden="true"></i
+            ></a>
+            <a
+              href="https://linkedin.com/in/shreya-tripathi-6a379a218"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Shreya Tripathi on LinkedIn"
+              title="LinkedIn"
+              ><i class="fab fa-linkedin" aria-hidden="true"></i
+            ></a>
+            <a
+              href="https://leetcode.com/u/shreya_t004/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Shreya Tripathi on LeetCode"
+              title="LeetCode"
+              ><i class="fas fa-code" aria-hidden="true"></i
+            ></a>
+          </div>
+        </div>
       </div>
 
-      <div class="footer-bottom">© 2026 Shreya Tripathi. All rights reserved.</div>
+      <div class="footer-bottom">
+        © <span data-year>2026</span> Shreya Tripathi. All rights reserved.
+      </div>
     </footer>
+    <script src="script.js" defer></script>
   </body>
 </html>
 
