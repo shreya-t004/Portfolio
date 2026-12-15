@@ -369,7 +369,7 @@ p {
 .about-section {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(3rem, 2rem + 4vw, 5.5rem) var(--gutter);
+  padding: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--gutter);
 }
 
 .content + .content {
@@ -383,18 +383,18 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--highlight);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 
 .page-header,
 .section-header {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto clamp(2rem, 1.5rem + 2vw, 3rem);
+  margin: 0 auto clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
 .page-header h1 {
-  font-size: var(--fs-3xl);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem);
   background: linear-gradient(180deg, #fff 30%, #c9b3ef);
   -webkit-background-clip: text;
   background-clip: text;
@@ -470,23 +470,23 @@ p {
 .hero {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(3rem, 2rem + 5vw, 6.5rem) var(--gutter)
-    clamp(2rem, 1rem + 3vw, 4rem);
+  padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) var(--gutter) 0;
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(220px, 320px) 1fr;
-  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+  align-items: start;
 }
 
 .hero-photo {
   position: relative;
   justify-self: center;
   width: 100%;
-  max-width: 320px;
+  max-width: 260px;
   aspect-ratio: 1;
+  margin-top: 0.5rem;
 }
 
 .hero-photo::before {
@@ -533,7 +533,7 @@ p {
   font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .status-dot {
@@ -561,7 +561,7 @@ p {
 }
 
 .hero-title {
-  font-size: var(--fs-3xl);
+  font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.4rem);
   background: linear-gradient(100deg, #fff 10%, var(--accent-strong) 55%, var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
@@ -569,7 +569,7 @@ p {
 }
 
 .hero-subtitle {
-  margin: 0.9rem 0 1.25rem;
+  margin: 0.6rem 0 1rem;
   color: var(--text);
   font-weight: 500;
   font-size: var(--fs-lg);
@@ -577,15 +577,15 @@ p {
 
 .hero-text p:not(.eyebrow):not(.status-pill):not(.hero-subtitle) {
   color: var(--text-muted);
-  margin-bottom: 1rem;
-  max-width: 68ch;
+  margin-bottom: 0.8rem;
+  max-width: 72ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
 }
 
 @media (max-width: 860px) {
@@ -595,7 +595,8 @@ p {
   }
 
   .hero-photo {
-    max-width: 220px;
+    max-width: 180px;
+    margin-top: 0;
   }
 
   .hero-text p:not(.eyebrow):not(.status-pill):not(.hero-subtitle) {
@@ -631,7 +632,7 @@ p {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -665,7 +666,7 @@ p {
     rgba(187, 134, 252, 0.12)
   );
   border: 1px solid rgba(255, 221, 87, 0.22);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.9rem;
   transition: transform var(--dur) var(--ease-out);
 }
 
@@ -692,7 +693,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .chip-list li {
@@ -1042,7 +1043,6 @@ dialog::backdrop {
 
 /* ---------- Footer ---------- */
 .footer {
-  margin-top: clamp(2rem, 1rem + 4vw, 4rem);
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
 }
@@ -1050,7 +1050,7 @@ dialog::backdrop {
 .footer-inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--gutter) 2rem;
+  padding: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) var(--gutter) 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1066,7 +1066,7 @@ dialog::backdrop {
 
 .footer-cta p {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   max-width: 46ch;
 }
 
@@ -1116,7 +1116,7 @@ dialog::backdrop {
 .footer-bottom {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 1.25rem var(--gutter) 2rem;
+  padding: 1rem var(--gutter) 1.25rem;
   border-top: 1px solid var(--border);
   font-size: var(--fs-xs);
   color: var(--text-subtle);
