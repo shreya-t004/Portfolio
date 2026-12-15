@@ -369,7 +369,7 @@ p {
 .about-section {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(3rem, 2rem + 4vw, 5.5rem) var(--gutter);
+  padding: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--gutter);
 }
 
 .content + .content {
@@ -383,18 +383,18 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--highlight);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 
 .page-header,
 .section-header {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto clamp(2rem, 1.5rem + 2vw, 3rem);
+  margin: 0 auto clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
 .page-header h1 {
-  font-size: var(--fs-3xl);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem);
   background: linear-gradient(180deg, #fff 30%, #c9b3ef);
   -webkit-background-clip: text;
   background-clip: text;
@@ -470,23 +470,23 @@ p {
 .hero {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(3rem, 2rem + 5vw, 6.5rem) var(--gutter)
-    clamp(2rem, 1rem + 3vw, 4rem);
+  padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) var(--gutter) 0;
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(220px, 320px) 1fr;
-  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+  align-items: start;
 }
 
 .hero-photo {
   position: relative;
   justify-self: center;
   width: 100%;
-  max-width: 320px;
+  max-width: 260px;
   aspect-ratio: 1;
+  margin-top: 0.5rem;
 }
 
 .hero-photo::before {
@@ -533,7 +533,7 @@ p {
   font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .status-dot {
@@ -561,7 +561,7 @@ p {
 }
 
 .hero-title {
-  font-size: var(--fs-3xl);
+  font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.4rem);
   background: linear-gradient(100deg, #fff 10%, var(--accent-strong) 55%, var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
@@ -569,7 +569,7 @@ p {
 }
 
 .hero-subtitle {
-  margin: 0.9rem 0 1.25rem;
+  margin: 0.6rem 0 1rem;
   color: var(--text);
   font-weight: 500;
   font-size: var(--fs-lg);
@@ -577,15 +577,14 @@ p {
 
 .hero-text p:not(.eyebrow):not(.status-pill):not(.hero-subtitle) {
   color: var(--text-muted);
-  margin-bottom: 1rem;
-  max-width: 68ch;
+  margin-bottom: 0.8rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
 }
 
 @media (max-width: 860px) {
@@ -595,7 +594,8 @@ p {
   }
 
   .hero-photo {
-    max-width: 220px;
+    max-width: 180px;
+    margin-top: 0;
   }
 
   .hero-text p:not(.eyebrow):not(.status-pill):not(.hero-subtitle) {
@@ -631,7 +631,7 @@ p {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -665,7 +665,7 @@ p {
     rgba(187, 134, 252, 0.12)
   );
   border: 1px solid rgba(255, 221, 87, 0.22);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.9rem;
   transition: transform var(--dur) var(--ease-out);
 }
 
@@ -692,7 +692,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .chip-list li {
@@ -739,25 +739,54 @@ dialog::backdrop {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.skill-dialog {
-  width: min(640px, calc(100vw - 2rem));
-  max-height: min(85vh, 760px);
+.skill-dialog,
+.detail-dialog {
+  width: min(980px, calc(100vw - 2rem));
+  max-height: min(88vh, 820px);
   margin: auto;
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9);
-  overflow: auto;
+  overflow: hidden; /* keeps all four corners rounded */
   cursor: auto;
 }
 
+/* Only when open: column layout so just the body scrolls (and only if needed) */
 .skill-dialog[open],
+.detail-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-dialog .skill-list,
+.detail-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.skill-dialog .skill-list::-webkit-scrollbar,
+.detail-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.skill-dialog .skill-list::-webkit-scrollbar-thumb,
+.detail-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+.skill-dialog[open],
+.detail-dialog[open],
 .lightbox[open] {
   animation: dialog-in var(--dur-slow) var(--ease-out);
 }
 
 .skill-dialog[open]::backdrop,
+.detail-dialog[open]::backdrop,
 .lightbox[open]::backdrop {
   animation: fade-in var(--dur) var(--ease-out);
 }
@@ -783,7 +812,7 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.6rem;
 }
 
 .dialog-header .icon-circle {
@@ -821,17 +850,20 @@ dialog::backdrop {
 
 .dialog-lede {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
+/* Two columns, read like a page instead of a long scroll */
 .skill-list {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 0.6rem;
+  align-content: start;
 }
 
 .skill-list li {
-  padding: 0.8rem 1rem;
+  padding: 0.6rem 0.9rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -845,6 +877,88 @@ dialog::backdrop {
   color: var(--text);
   font-weight: 600;
   margin-bottom: 0.1rem;
+}
+
+/* Card detail dialog (projects, experience, certifications) */
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  align-items: start;
+}
+
+.detail-media img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: 1rem;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+.detail-meta {
+  margin-top: 0.9rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.detail-issuer {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.detail-actions {
+  margin-top: 1rem;
+}
+
+.detail-actions:empty {
+  display: none;
+}
+
+.detail-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--highlight);
+  margin-bottom: 0.6rem;
+}
+
+.detail-stack-label {
+  margin-top: 1.4rem;
+}
+
+.detail-content p,
+.detail-list li {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.1rem;
+}
+
+.detail-list li::marker {
+  color: var(--accent);
+}
+
+.detail-chips {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-media img {
+    height: 150px;
+  }
 }
 
 .lightbox {
@@ -907,7 +1021,7 @@ dialog::backdrop {
 /* Logos sit on a black tile so black-background artwork blends in */
 .card img {
   width: 100%;
-  height: 170px;
+  height: 150px;
   object-fit: contain;
   padding: 1rem;
   margin-bottom: 1.1rem;
@@ -936,7 +1050,52 @@ dialog::backdrop {
   color: var(--text);
   font-size: 1.12rem;
   font-weight: 700;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
+  min-height: 2.4em; /* two lines, so every card's text starts at the same height */
+}
+
+.card-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+  margin-bottom: 0.4rem;
+}
+
+.card-summary {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  min-height: calc(1.65em * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-details {
+  display: none;
+}
+
+.card-more {
+  align-self: flex-start;
+  margin-top: auto; /* pin to the bottom so it lines up across a row */
+  padding-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--highlight);
+}
+
+.card-more i {
+  font-size: 0.8em;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.card-more:hover i,
+.card-more:focus-visible i {
+  transform: translateX(4px);
 }
 
 .card-content p {
@@ -1001,7 +1160,7 @@ dialog::backdrop {
 
 /* ---------- About ---------- */
 .about-section {
-  max-width: 860px;
+  max-width: 1100px;
 }
 
 .typing-line {
@@ -1042,7 +1201,6 @@ dialog::backdrop {
 
 /* ---------- Footer ---------- */
 .footer {
-  margin-top: clamp(2rem, 1rem + 4vw, 4rem);
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
 }
@@ -1050,7 +1208,7 @@ dialog::backdrop {
 .footer-inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--gutter) 2rem;
+  padding: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) var(--gutter) 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1066,7 +1224,7 @@ dialog::backdrop {
 
 .footer-cta p {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   max-width: 46ch;
 }
 
@@ -1116,7 +1274,7 @@ dialog::backdrop {
 .footer-bottom {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 1.25rem var(--gutter) 2rem;
+  padding: 1rem var(--gutter) 1.25rem;
   border-top: 1px solid var(--border);
   font-size: var(--fs-xs);
   color: var(--text-subtle);
