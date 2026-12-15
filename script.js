@@ -48,11 +48,131 @@
 
   /* ---------- Hide placeholder fields left empty in the HTML ---------- */
   document
-    .querySelectorAll(".card-content p, .tech-stack")
+    .querySelectorAll(".card-content p:not(.card-summary), .tech-stack")
     .forEach((el) => {
       if (!el.textContent.trim() && !el.children.length)
         el.classList.add("is-empty");
     });
+
+  /* ---------- Card details: short summary on the card, full text in a dialog ---------- */
+  const detailGrids = document.querySelectorAll(".card-grid[data-details-label]");
+  if (detailGrids.length) {
+    const detail = document.createElement("dialog");
+    detail.className = "detail-dialog";
+    detail.setAttribute("aria-labelledby", "detail-title");
+    detail.innerHTML = `
+      <div class="dialog-header">
+        <h3 id="detail-title"></h3>
+        <button type="button" class="dialog-close" data-close aria-label="Close">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dialog-body detail-body">
+        <div class="detail-media">
+          <img alt="" />
+          <p class="detail-meta"></p>
+          <p class="detail-issuer"></p>
+          <div class="detail-actions"></div>
+        </div>
+        <div class="detail-text">
+          <p class="detail-label"></p>
+          <div class="detail-content"></div>
+          <p class="detail-label detail-stack-label">Tech stack</p>
+          <ul class="chip-list detail-chips"></ul>
+        </div>
+      </div>`;
+    document.body.appendChild(detail);
+
+    const clean = (t) => (t || "").replace(/\s+/g, " ").trim();
+    const sentences = (t) =>
+      t.split(/(?<=\.)\s+(?=[A-Z0-9])/).map((x) => x.trim()).filter(Boolean);
+    const q = (sel) => detail.querySelector(sel);
+
+    const showDetails = (card, asList) => {
+      const details = card.querySelector(".card-details");
+      const desc = clean(details.querySelector("p")?.textContent);
+      const extra = clean(details.querySelector(".tech-stack")?.textContent);
+      const img = card.querySelector("img");
+      const link = card.querySelector(".card-footer a");
+
+      q("#detail-title").textContent = clean(card.querySelector("h3")?.textContent);
+      q(".detail-media img").src = img ? img.src : "";
+      q(".detail-media img").alt = img ? img.alt : "";
+      q(".detail-meta").textContent = clean(card.querySelector(".card-footer span")?.textContent);
+      q(".detail-label").textContent = asList ? "Responsibilities" : "Overview";
+
+      const content = q(".detail-content");
+      content.replaceChildren();
+      if (asList) {
+        const ul = document.createElement("ul");
+        ul.className = "detail-list";
+        sentences(desc).forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.append(li);
+        });
+        content.append(ul);
+      } else {
+        const para = document.createElement("p");
+        para.textContent = desc;
+        content.append(para);
+      }
+
+      // "Tech Stack: a, b" becomes chips; anything else (e.g. "Issued by: X") is shown as a meta line.
+      const chips = q(".detail-chips");
+      chips.replaceChildren();
+      const isStack = /^tech stack:/i.test(extra);
+      if (isStack) {
+        extra.replace(/^tech stack:\s*/i, "").split(/,\s*(?![^()]*\))/).forEach((t) => {
+          const li = document.createElement("li");
+          li.textContent = t.trim();
+          chips.append(li);
+        });
+      }
+      chips.hidden = q(".detail-stack-label").hidden = !isStack;
+      q(".detail-issuer").textContent = isStack ? "" : extra;
+      q(".detail-issuer").hidden = isStack || !extra;
+
+      const actions = q(".detail-actions");
+      actions.replaceChildren();
+      if (link && link.getAttribute("href")) {
+        const a = link.cloneNode(true);
+        a.className = "btn btn-ghost";
+        a.rel = "noopener noreferrer";
+        actions.append(a);
+      }
+      openDialog(detail);
+    };
+
+    detailGrids.forEach((grid) => {
+      const asList = grid.dataset.detailsStyle === "list";
+      grid.querySelectorAll(".card").forEach((card) => {
+        const details = card.querySelector(".card-details");
+        if (!details) return;
+        const desc = clean(details.querySelector("p")?.textContent);
+        const summary = card.querySelector(".card-summary");
+        // If a summary was left blank but details exist, use the first sentence.
+        if (summary && !clean(summary.textContent) && desc)
+          summary.textContent = sentences(desc)[0];
+        // Keep non-tech-stack meta (e.g. "Issued by: NVIDIA") visible on the card.
+        const extra = clean(details.querySelector(".tech-stack")?.textContent);
+        if (extra && !/^tech stack:/i.test(extra) && summary) {
+          const meta = document.createElement("p");
+          meta.className = "card-meta";
+          meta.textContent = extra;
+          summary.before(meta);
+        }
+        if (!desc) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card-more";
+        btn.setAttribute("aria-haspopup", "dialog");
+        btn.innerHTML = `${grid.dataset.detailsLabel} <i class="fas fa-arrow-right" aria-hidden="true"></i>`;
+        btn.addEventListener("click", () => showDetails(card, asList));
+        details.before(btn);
+      });
+    });
+  }
 
   /* ---------- Reveal on scroll (staggered) ---------- */
   document

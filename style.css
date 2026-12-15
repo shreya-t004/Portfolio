@@ -578,7 +578,6 @@ p {
 .hero-text p:not(.eyebrow):not(.status-pill):not(.hero-subtitle) {
   color: var(--text-muted);
   margin-bottom: 0.8rem;
-  max-width: 72ch;
 }
 
 .hero-actions {
@@ -740,25 +739,54 @@ dialog::backdrop {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.skill-dialog {
-  width: min(640px, calc(100vw - 2rem));
-  max-height: min(85vh, 760px);
+.skill-dialog,
+.detail-dialog {
+  width: min(980px, calc(100vw - 2rem));
+  max-height: min(88vh, 820px);
   margin: auto;
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9);
-  overflow: auto;
+  overflow: hidden; /* keeps all four corners rounded */
   cursor: auto;
 }
 
+/* Only when open: column layout so just the body scrolls (and only if needed) */
 .skill-dialog[open],
+.detail-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-dialog .skill-list,
+.detail-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.skill-dialog .skill-list::-webkit-scrollbar,
+.detail-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.skill-dialog .skill-list::-webkit-scrollbar-thumb,
+.detail-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+.skill-dialog[open],
+.detail-dialog[open],
 .lightbox[open] {
   animation: dialog-in var(--dur-slow) var(--ease-out);
 }
 
 .skill-dialog[open]::backdrop,
+.detail-dialog[open]::backdrop,
 .lightbox[open]::backdrop {
   animation: fade-in var(--dur) var(--ease-out);
 }
@@ -784,7 +812,7 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.6rem;
 }
 
 .dialog-header .icon-circle {
@@ -822,17 +850,20 @@ dialog::backdrop {
 
 .dialog-lede {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
+/* Two columns, read like a page instead of a long scroll */
 .skill-list {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 0.6rem;
+  align-content: start;
 }
 
 .skill-list li {
-  padding: 0.8rem 1rem;
+  padding: 0.6rem 0.9rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -846,6 +877,88 @@ dialog::backdrop {
   color: var(--text);
   font-weight: 600;
   margin-bottom: 0.1rem;
+}
+
+/* Card detail dialog (projects, experience, certifications) */
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  align-items: start;
+}
+
+.detail-media img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: 1rem;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+.detail-meta {
+  margin-top: 0.9rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.detail-issuer {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.detail-actions {
+  margin-top: 1rem;
+}
+
+.detail-actions:empty {
+  display: none;
+}
+
+.detail-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--highlight);
+  margin-bottom: 0.6rem;
+}
+
+.detail-stack-label {
+  margin-top: 1.4rem;
+}
+
+.detail-content p,
+.detail-list li {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.1rem;
+}
+
+.detail-list li::marker {
+  color: var(--accent);
+}
+
+.detail-chips {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-media img {
+    height: 150px;
+  }
 }
 
 .lightbox {
@@ -908,7 +1021,7 @@ dialog::backdrop {
 /* Logos sit on a black tile so black-background artwork blends in */
 .card img {
   width: 100%;
-  height: 170px;
+  height: 150px;
   object-fit: contain;
   padding: 1rem;
   margin-bottom: 1.1rem;
@@ -937,7 +1050,52 @@ dialog::backdrop {
   color: var(--text);
   font-size: 1.12rem;
   font-weight: 700;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
+  min-height: 2.4em; /* two lines, so every card's text starts at the same height */
+}
+
+.card-meta {
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+  margin-bottom: 0.4rem;
+}
+
+.card-summary {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  min-height: calc(1.65em * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-details {
+  display: none;
+}
+
+.card-more {
+  align-self: flex-start;
+  margin-top: auto; /* pin to the bottom so it lines up across a row */
+  padding-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--highlight);
+}
+
+.card-more i {
+  font-size: 0.8em;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.card-more:hover i,
+.card-more:focus-visible i {
+  transform: translateX(4px);
 }
 
 .card-content p {
@@ -1002,7 +1160,7 @@ dialog::backdrop {
 
 /* ---------- About ---------- */
 .about-section {
-  max-width: 860px;
+  max-width: 1100px;
 }
 
 .typing-line {
